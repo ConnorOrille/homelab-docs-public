@@ -48,8 +48,8 @@ Runs the Proxmox virtualization platform and hosts the homelab's virtual machine
 
 | Manufacturer | Model | Capacity | Interface | Filesystem | Label / UUID | Mount Point | Role | Health / Notes |
 |---|---|---:|---|---|---|---|---|---|
-| Western Digital | My Passport (WD10SDZW) | 1 TB | USB | ext4 | `passport1tb` / `<PASSPORT_UUID>` | `/mnt/storage/passport` | Immich media storage | Previously experienced I/O errors; health verification pending |
-| Micron | Exact model pending | 1 TB | USB | Pending | Pending | `/mnt/storage/micron` | Additional storage / media | Previously experienced USB resets and I/O errors; health verification pending |
+| Western Digital | My Passport (WD10SDZW) | 1 TB | USB | ext4 | `passport1tb` / `<PASSPORT_UUID>` | `/mnt/storage/passport` | Immich media storage | SMART overall-health assessment: PASSED; previously experienced I/O errors; health verification pending |
+| Micron | Micron 1300 SATA 1024GB | 1 TB | USB | ext4 | `<MICRON_UUID>` | `/mnt/storage/micron` | Additional storage / media | SMART overall-health assessment: PASSED; previously experienced USB resets and I/O errors. |
 
 ### 2.2 Proxmox Host - balthasar
 
