@@ -88,7 +88,7 @@ Runs Ollama, Open WebUI, and SearXNG. Also provides NFS shared media storage to 
 
 | Manufacturer | Model | Capacity | Interface | Filesystem | Label / UUID | Mount Point | Role | Health / Notes |
 |---|---|---:|---|---|---|---|---|---|
-| Samsung | Exact model pending | 1 TB | USB | Pending | `samsung1tb` / `<SAMSUNG_UUID>` | `/mnt/storage/samsung` | Nextcloud storage | Shared with docker-main through NFS; health verification pending |
+| Samsung | SAMSUNG MZVLB1T0HBLR-00A00 | 1 TB | USB | ext4 | `samsung1tb` / `<SAMSUNG_UUID>` | `/mnt/storage/samsung` | SMART overall-health assessment: PASSED; Nextcloud storage | Shared with docker-main through NFS.|
 
 
 
@@ -122,19 +122,6 @@ Provides internet connectivity, LAN routing, and wireless networking for the hom
 
 ## 4. Power Protection
 
-### 4.1 UPS
-
-| Property | Specification |
-|---|---|
-| Manufacturer | APC |
-| Model | 1500M |
-| Device Type | UPS / battery backup |
-| Capacity | Pending exact model verification |
-| Firmware Version | Pending verification |
-| Battery Condition | Pending verification |
-| Connected Equipment | Homelab equipment (exact connections pending) |
-
-
 ### 4.1 Uninterruptible Power Supply (UPS)
 
 | Property | Specification |
@@ -147,10 +134,10 @@ Provides internet connectivity, LAN routing, and wireless networking for the hom
 | USB Firmware | d13 |
 | Battery Charge Threshold | 10% |
 | Low Runtime Threshold | 120 seconds |
-| Battery Condition | Pending battery health verification |
+| Battery Condition | Passed quick UPS self-test (December 15, 2026). Battery chargfe 98% following tst. Runtime estimate approximately 2 hours at the current light load. NEXT TEST: June 15, 2027 |
 | Purchase Date | Pending |
-| Date Placed Into Service | Pending |
-| Battery Replacement Date | Pending |
+| Date Placed Into Service | December 10, 2026 |
+| Battery Replacement Date | June 2029 |
 | Connected Equipment | balthasar and melchior (battery-backed outlets) |
 | UPS Monitoring | Network UPS Tools (NUT) |
 | Primary Monitoring Host | balthasar (`<PROXMOX_SECONDARY_IP>`) |
