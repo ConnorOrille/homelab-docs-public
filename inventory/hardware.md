@@ -206,14 +206,7 @@ The system is configured for coordinated shutdown during an extended power outag
 
 The following information still needs to be collected:
 
-- [ ] Exact ThinkCentre memory configuration and module count.
-- [ ] Proxmox host disk model and health.
-- [ ] HP ProBook physical RAM and disk specifications.
-- [ ] Whether `balthasar` is a VM, LXC, or separate physical host.
-- [ ] Exact storage drive models, serial-independent identifiers, filesystems, and SMART health.
-- [ ] Router and UPS firmware/model details.
-- [ ] Switches, access points, and other network equipment.
-- [ ] Physical connections between storage, compute hosts, and networking equipment.
+- [] N/A
 
 ## 7. Maintenance Notes
 
@@ -225,6 +218,6 @@ The following information still needs to be collected:
 
 ---
 
-**Document owner:** Homelab infrastructure  
+**Document owner:** Connor Orille
 **Document type:** Hardware inventory  
 **Update policy:** Update whenever physical hardware is added, removed, replaced, or upgraded.
