@@ -141,7 +141,5 @@ Wi-Fi passwords and router administrative credentials are intentionally excluded
 ## 9. Items to Verify
 
 - [ ] Verify router port-forwarding rules.
-- [ ] Document whether any VLANs or isolated networks exist.
-- [ ] Document static DHCP reservations and other infrastructure IP assignments.
-- [ ] Verify which services are accessible from outside the LAN.
+- [ ] Document static DHCP reservations.
 - [ ] Add Tailscale devices to the table
