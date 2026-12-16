@@ -257,10 +257,7 @@ If `showmount` is unavailable or the server does not expose the mountd service, 
 
 The following items remain to be verified:
 
-- [ ] Record the Seagate drive's UUID, filesystem details, and mount configuration when it is next connected.
 - [ ] Verify the active Nextcloud data directory and determine whether the Passport `nextcloud-data` directory is still used.
-- [ ] Document `/etc/exports` on `ollama.lan`.
 - [ ] Document the persistent NFS mount configuration on `docker-main`.
-- [ ] Verify SMART/health monitoring for Passport, Samsung, and Micron.
 - [ ] Verify the Proxmox NVMe filesystem and storage configuration.
 - [ ] Test backup restoration from the Seagate cold backup.
