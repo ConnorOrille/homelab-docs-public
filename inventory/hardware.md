@@ -1,7 +1,7 @@
 # Hardware Inventory
 
 > Last reviewed: December 14, 2026  
-> Status: Initial inventory — pending physical verification
+> Status: Initial inventory
 
 ## 1. Overview
 
