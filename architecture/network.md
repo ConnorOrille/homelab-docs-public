@@ -15,7 +15,7 @@ The homelab operates on a private IPv4 LAN.
 | LAN subnet | `192.168.1.0/24` |
 | Gateway | Fios G3100 router |
 | DNS and DHCP | AdGuard Home |
-| DHCP range | `192.168.1.100–149` |
+| DHCP range | `<DHCP_RANGE` |
 | Remote connectivity | Tailscale |
 | Reverse proxy | Caddy |
 | External application access | Cloudflare Tunnel |
@@ -26,11 +26,12 @@ The two Proxmox hosts and their guests communicate over the LAN. Tailscale provi
 
 | Host | IP Address | Role |
 |---|---|---|
-| `melchior` | `192.168.1.2` | Proxmox host |
-| `docker-main` | `192.168.1.209` | Primary application VM |
-| `balthasar` | `192.168.1.3` | Proxmox host and NUT server |
-| `ollama` | `192.168.1.6` | AI VM and NFS server |
-| `monitoring` | `192.168.1.5` | Monitoring LXC |
+| `melchior` | `<PROXMOX_PRIMARY_IP` | Proxmox host |
+| `docker-main` | `DOCKER_MAIN_VM_IP` | Primary application VM |
+| `balthasar` | `PROXMOX_SECONDARY_IP` | Proxmox host and NUT server |
+| `ollama` | `<OLLAMA_VM_IP>` | AI VM and NFS server |
+| `monitoring` | `<MONITORING_VM_IP>` | Monitoring LXC |
+| `uptime-kuma` | `<UPTIME_KUMA_IP>` | Uptime-kuma |
 
 Additional devices and services connect through the same LAN.
 
@@ -81,11 +82,11 @@ Caddy runs on `docker-main` and provides reverse proxy routing for selected appl
 
 | Application | Backend |
 |---|---|
-| Immich | `192.168.1.209:2283` |
-| Message Crate | `192.168.1.209:8080` |
-| Homepage | `192.168.1.209:3002` |
-| Grafana | `192.168.1.5:3000` |
-| Jellyfin | `192.168.1.209:8096` |
+| Immich | `<DOCKER_MAIN_VM_IP>:2283` |
+| Message Crate | `<DOCKER_MAIN_VM_IP>:8080` |
+| Homepage | `<DOCKER_MAIN_VM_IP>:3002` |
+| Grafana | `MONITORING_VM_IP:3000` |
+| Jellyfin | `<DOCKER_MAIN_VM_IP>:8096` |
 | Vaultwarden | Internal Docker service, port 80 |
 
 Caddy listens on ports 80 and 443.
