@@ -72,15 +72,35 @@ These containers provide databases, caching, and machine-learning functionality 
 | NUT | balthasar | 3493 TCP | UPS monitoring and shutdown coordination | `ups.md` |
 | n8n | docker-main | 5678 | Workflow automation | `n8n.md` |
 
+** 9. Network Access
+
+Caddy: Reverse proxy for selected internal services.
+
+Cloudflare Tunnel: Provides external access to Nextcloud.
+
+Tailscale: Provides private remote access to the homelab.
+
+AdGuard Home: Provides DNS filtering and DHCP services.
+
+NFS: Shares storage between the ollama and docker-main hosts.
+
+Access Policy
+
+The intended access policy is:
+
+Nextcloud: externally accessible through Cloudflare Tunnel.
+
+Immich, Message Crate, Vaultwarden, Homepage, Grafana, and Jellyfin: LAN and Tailscale access.
+
+Other application interfaces: access according to their individual firewall and network configuration.
+
+Direct Docker port bindings and IPv6 firewall exposure should be reviewed independently before considering the entire environment fully restricted.
+
 ## 9. Documentation Status
 
 - [x] Inventory Docker containers on docker-main.
-- [ ] Inventory Docker containers on ollama VM.
-- [ ] Verify monitoring services and ports.
-- [ ] Verify AdGuard Home ports and DHCP/DNS configuration.
 - [ ] Verify n8n deployment and status.
 - [ ] Document service dependencies.
 - [ ] Create individual service documentation.
 - [ ] Document backup and recovery procedures.
 
-**Note:** Container ports shown as internal are not necessarily accessible directly from the LAN. Published ports, host networking, and reverse-proxy routes are documented separately.
