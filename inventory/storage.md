@@ -1,5 +1,5 @@
 # Storage
-
+>Last Reviewed: December 16, 2026
 ## 1. Overview
 
 The homelab uses a combination of locally attached external drives, network-mounted storage, and virtual disks.
