@@ -7,7 +7,16 @@ This document provides a centralized inventory of services running across the ho
 
 Detailed deployment, configuration, maintenance, and troubleshooting procedures are documented in individual service documentation files.
 
-## 2. Application Services
+## 2. Service Hosts
+
+| Host | Role |
+| docker-main | Primary application and media services |
+| ollama | Local AI, automation, and NFS storage |
+| monitoring | Metrics and dashboards |
+| balthasar | Proxmox host, UPS server, and Uptime Kuma |
+| melchior | Proxmox host and primary application VM infrastructure |
+
+## 3. Application Services
 
 | Service | Host | Port | Container Image | Documentation |
 |---|---|---:|---|---|
@@ -19,7 +28,7 @@ Detailed deployment, configuration, maintenance, and troubleshooting procedures 
 | Homepage | docker-main | 3002 | `ghcr.io/gethomepage/homepage:v1.5.0` | `homepage.md` |
 | Caddy | docker-main | 80, 443 | `caddy:2` | `caddy.md` |
 
-## 3. Media Management Services
+## 4. Media Management Services
 
 | Service | Host | Port | Container Image | Documentation |
 |---|---|---:|---|---|
@@ -32,24 +41,35 @@ Detailed deployment, configuration, maintenance, and troubleshooting procedures 
 | Maintainerr | docker-main | Internal | `ghcr.io/maintainerr/maintainerr:3.34.0` | `media-stack.md` |
 | FlareSolverr | docker-main | Internal | `ghcr.io/flaresolverr/flaresolverr:v3.5.2` | `media-stack.md` |
 
-## 4. Monitoring and Observability Services
+## 5. Monitoring and Observability Services
 
 | Service | Host | Port | Container Image | Documentation |
 |---|---|---:|---|---|
 | Splunk | docker-main | 8000, 8089, 9997 | `splunk/splunk:10.2.11` | `splunk.md` |
 
-## 5. AI Services
+## 6. AI Services
 
-Additional AI services run on the separate Ollama VM. See `ollama.md` for details.
+Local AI inference and workflow automation run on a dedicated VM (`ollama`) hosted on `balthasar`. This separates AI workloads from the primary application server.
 
-## 6. Networking and Supporting Services
+| Service | Host | Port | Container Image | Purpose |
+|---|---|---:|---|---|
+| Ollama | ollama | 11434 | `ollama/ollama:0.40.21` | Local LLM inference using `qwen3:4b` (`Q4_K_M`) |
+| n8n | ollama | 5678 | `n8nio/n8n:3.5.4` | Workflow automation and integration with Splunk, Ollama, and Telegram |
+
+The primary AI workflow retrieves selected Splunk events, processes them in batches, sends them to Ollama for analysis, and forwards summarized findings to Telegram.
+
+Open WebUI and SearXNG are also deployed on the VM but are currently stopped.
+
+See [`ollama.md`](ollama.md) for VM configuration, model details, deployment, and workflow documentation.
+
+## 7. Networking and Supporting Services
 
 | Service | Host | Port | Container Image | Documentation |
 |---|---|---:|---|---|
 | AdGuard Home | docker-main | Verify | `adguard/adguardhome` | `network.md` |
 | Cloudflared | docker-main | Outbound tunnel | `cloudflare/cloudflared:2026.11.2` | `network.md` |
 
-## 7. Supporting Containers
+## 8. Supporting Containers
 
 These containers provide databases, caching, and machine-learning functionality for application services.
 
@@ -61,7 +81,7 @@ These containers provide databases, caching, and machine-learning functionality 
 | `immich_redis` | Immich | `valkey/valkey:9` |
 | `immich_machine_learning` | Immich | `ghcr.io/immich-app/immich-machine-learning:v3.4.1` |
 
-## 8. Infrastructure and Automation
+## 9. Infrastructure and Automation
 
 | Service | Host | Port | Purpose | Documentation |
 |---|---|---:|---|---|
@@ -72,7 +92,7 @@ These containers provide databases, caching, and machine-learning functionality 
 | NUT | balthasar | 3493 TCP | UPS monitoring and shutdown coordination | `ups.md` |
 | n8n | docker-main | 5678 | Workflow automation | `n8n.md` |
 
-** 9. Network Access
+## 10. Network Access
 
 Caddy: Reverse proxy for selected internal services.
 
@@ -96,7 +116,7 @@ Other application interfaces: access according to their individual firewall and 
 
 Direct Docker port bindings and IPv6 firewall exposure should be reviewed independently before considering the entire environment fully restricted.
 
-## 9. Documentation Status
+## 11. Documentation Status
 
 - [x] Inventory Docker containers on docker-main.
 - [ ] Verify n8n deployment and status.
